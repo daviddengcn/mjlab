@@ -8,52 +8,30 @@
 [![Nightly Benchmarks](https://img.shields.io/badge/Nightly-Benchmarks-blue)](https://mujocolab.github.io/mjlab/nightly/)
 [![PyPI](https://img.shields.io/pypi/v/mjlab)](https://pypi.org/project/mjlab/)
 
-mjlab combines [Isaac Lab](https://github.com/isaac-sim/IsaacLab)'s manager-based API with [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp), a GPU-accelerated version of [MuJoCo](https://github.com/google-deepmind/mujoco).
+mjlab combines [Isaac Lab](https://github.com/isaac-sim/IsaacLab)'s manager-based API with [mujoco_apple](https://github.com/daviddengcn/mujoco_apple), an Apple Silicon-accelerated batched [MuJoCo](https://github.com/google-deepmind/mujoco) backend implementing the `mujoco_warp` interface.
 The framework provides composable building blocks for environment design,
 with minimal dependencies and direct access to native MuJoCo data structures.
 
 ## Getting Started
 
-mjlab requires an NVIDIA GPU for training. macOS is supported for evaluation only.
-
-**Try it now:**
-
-Run the demo (no installation needed):
-
-```bash
-uvx --from mjlab --refresh demo
-```
-
-Or try in [Google Colab](https://colab.research.google.com/github/mujocolab/mjlab/blob/main/notebooks/demo.ipynb) (no local setup required).
+This branch (`v1.3.0-apple`) runs training on Apple Silicon (macOS) using `mujoco_apple` (no NVIDIA GPU required). Ensure Xcode Command Line Tools (`xcode-select --install`) are installed.
 
 **Install from source:**
 
 ```bash
-git clone https://github.com/mujocolab/mjlab.git && cd mjlab
+git clone -b v1.3.0-apple https://github.com/daviddengcn/mjlab.git && cd mjlab
 uv run demo
 ```
-
-For alternative installation methods (PyPI, Docker), see the [Installation Guide](https://mujocolab.github.io/mjlab/main/source/installation.html).
 
 ## Training Examples
 
 ### 1. Velocity Tracking
 
-Train a Unitree G1 humanoid to follow velocity commands on flat terrain:
+Train a Unitree G1 humanoid to follow velocity commands on flat terrain (pass `--gpu-ids None` on macOS):
 
 ```bash
-uv run train Mjlab-Velocity-Flat-Unitree-G1 --env.scene.num-envs 4096
+uv run train Mjlab-Velocity-Flat-Unitree-G1 --gpu-ids None --env.scene.num-envs 4096
 ```
-
-**Multi-GPU Training:** Scale to multiple GPUs using `--gpu-ids`:
-
-```bash
-uv run train Mjlab-Velocity-Flat-Unitree-G1 \
-  --gpu-ids "[0, 1]" \
-  --env.scene.num-envs 4096
-```
-
-See the [Distributed Training guide](https://mujocolab.github.io/mjlab/main/source/training/distributed_training.html) for details.
 
 Evaluate a policy while training (fetches latest checkpoint from Weights & Biases):
 
