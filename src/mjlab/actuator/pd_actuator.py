@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Generic, TypeVar
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 
 from mjlab.actuator.actuator import Actuator, ActuatorCfg, ActuatorCmd, CommandField

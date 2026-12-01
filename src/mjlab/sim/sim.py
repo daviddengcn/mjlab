@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal, cast
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 import warp as wp
 

@@ -37,7 +37,7 @@ dependencies = [
   "torch>=2.7.0",
   "torchrunx>=0.3.4",
   "warp-lang>=1.12.0",
-  "mujoco-warp>=3.7.0.1",
+  "mujoco-apple",
   "mujoco>=3.7.0",
   "trimesh>=4.8.3",
   "viser>=1.0.26",
@@ -130,6 +130,7 @@ url = "https://py.mujoco.org"
 explicit = true
 
 [tool.uv.sources]
+mujoco-apple = { git = "https://github.com/daviddengcn/mujoco_apple.git", branch = "main" }
 warp-lang = { index = "nvidia", marker = "sys_platform != 'darwin'" }
 torch = [
   { index = "pytorch-cu128", extra = "cu128", marker = "sys_platform != 'darwin'" },

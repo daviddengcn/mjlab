@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import numpy as np
 import torch
 
@@ -68,6 +68,8 @@ class Scene:
       self._cfg.spec_fn(self._spec)
 
   def compile(self) -> mujoco.MjModel:
+    if hasattr(mjwarp, "set_pending_spec"):
+      mjwarp.set_pending_spec(self._spec.to_xml(), dict(self._spec.assets))
     return self._spec.compile()
 
   def write(self, output_dir: Path, *, zip: bool = False) -> None:

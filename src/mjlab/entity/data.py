@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Sequence
 
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 
 from mjlab.utils.lab_api.math import (

@@ -1,9 +1,13 @@
 import os
+import sys
 from importlib.metadata import entry_points
 from pathlib import Path
 
+import mujoco_apple
 import tyro
 import warp as wp
+
+sys.modules.setdefault("mujoco_warp", mujoco_apple)
 
 MJLAB_SRC_PATH: Path = Path(__file__).parent
 
