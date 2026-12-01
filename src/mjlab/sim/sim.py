@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal, cast
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 import warp as wp
 
@@ -258,6 +258,9 @@ class Simulation:
     # Per-entity variant assignment, keyed by entity name (no trailing
     # slash). Empty for non-variant scenes.
     self._world_to_variant: dict[str, torch.Tensor] = {}
+
+    if spec is not None and hasattr(mjwarp, "set_pending_spec"):
+      mjwarp.set_pending_spec(spec.to_xml(), dict(spec.assets))
 
     if spec is not None and variant_info:
       self._init_with_variants(spec, variant_info)

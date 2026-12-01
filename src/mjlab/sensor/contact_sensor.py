@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 
 from mjlab.entity import Entity

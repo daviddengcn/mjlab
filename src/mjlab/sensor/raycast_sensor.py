@@ -14,10 +14,10 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import torch
 import warp as wp
-from mujoco_warp import rays
+from mujoco_apple import rays
 
 from mjlab.entity import Entity
 from mjlab.sensor.builtin_sensor import ObjRef

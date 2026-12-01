@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Literal
 import mujoco
 import numpy as np
 import torch
-from mujoco_warp import SetConstGroup
+from mujoco_apple import SetConstGroup
 from prettytable import PrettyTable
 
 from mjlab.managers.manager_base import ManagerBase, ManagerTermBaseCfg

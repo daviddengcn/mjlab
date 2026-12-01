@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Sequence
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import numpy as np
 import torch
 

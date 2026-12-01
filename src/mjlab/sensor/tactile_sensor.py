@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import numpy as np
 import torch
 

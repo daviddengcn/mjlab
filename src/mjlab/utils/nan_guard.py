@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 import mujoco
-import mujoco_warp as mjwarp
+import mujoco_apple as mjwarp
 import numpy as np
 import torch
 
